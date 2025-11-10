@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .tab {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .tab button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #ddd;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .tab button.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tab">
+            <button class="active" onclick="showForm('login')">Login</button>
+            <button onclick="showForm('register')">Register</button>
+        </div>
+
+        <div id="login-form">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label for="login-id">User ID</label>
+                <input type="text" id="login-id" placeholder="Enter your ID" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" onclick="login()">Login</button>
+            <p id="login-error" class="error hidden"></p>
+        </div>
+
+        <div id="register-form" class="hidden">
+            <h2>Register</h2>
+            <div class="form-group">
+                <label for="register-id">User ID</label>
+                <input type="text" id="register-id" placeholder="Create your ID" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" placeholder="Create your password" required>
+            </div>
+            <button type="submit" onclick="register()">Register</button>
+            <p id="register-error" class="error hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        function showForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabs = document.querySelectorAll('.tab button');
+
+            if (formType === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function register() {
+            const id = document.getElementById('register-id').value;
+            const password = document.getElementById('register-password').value;
+            const error = document.getElementById('register-error');
+
+            if (!id || !password) {
+                error.textContent = 'Please fill in all fields.';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            if (localStorage.getItem(id)) {
+                error.textContent = 'User ID already exists.';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            localStorage.setItem(id, password);
+            alert('Registration successful! Please login.');
+            showForm('login');
+        }
+
+        function login() {
+            const id = document.getElementById('login-id').value;
+            const password = document.getElementById('login-password').value;
+            const error = document.getElementById('login-error');
+
+            const storedPassword = localStorage.getItem(id);
+
+            if (!storedPassword) {
+                error.textContent = 'User ID not found.';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            if (storedPassword !== password) {
+                error.textContent = 'Incorrect password.';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            // Redirect to portfolio page (you can replace with actual portfolio.html)
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

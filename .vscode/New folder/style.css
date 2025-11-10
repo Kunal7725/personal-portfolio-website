@@ -1,0 +1,32 @@
+.navbar {
+  background-color: #1A1A1A; /* Dark background similar to the image */
+  padding: 10px 0;
+  border-bottom: 2px solid #232F3E; /* Subtle border for depth */
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0 15px;
+}
+
+.nav-item a {
+  color: #FFFFFF; /* White text */
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.nav-item a:hover {
+  color: #FF9900; /* Orange hover effect similar to Amazon's branding */
+  background-color: #232F3E; /* Darker shade on hover */
+  border-radius: 3px;
+}

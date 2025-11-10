@@ -1,0 +1,14 @@
+h1{
+    color: rgb(56, 177, 177);
+}
+#demo{
+    background-color: rgb(244, 244, 239);
+    color: rgb(151, 177, 177);
+}
+#myId{
+    color: aquamarine;
+}
+.myClass{
+    color: blueviolet;
+    
+}

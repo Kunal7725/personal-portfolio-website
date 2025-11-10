@@ -1,0 +1,36 @@
+table,th,td{
+    border: 2px solid;
+
+}
+table{
+    border-collapse: collapse;
+    width: 80%;
+}
+th,td{
+    text-align: center;
+    padding: 5px;
+}
+
+td{
+    font-family: sans-serif;
+
+}
+th{
+    font-size: 20px;
+    background-color: beige;
+    color: black;
+}
+td:hover{
+    background-color: aqua;
+    color: black;
+}
+h1{
+    text-align: center;
+    font-size: 30px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    
+}
+td data:hover{
+background-color: aliceblue;
+color: black;
+}

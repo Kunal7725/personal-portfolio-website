@@ -1,0 +1,125 @@
+body{
+    margin-top: 80px;
+    padding: 0;
+    background-image: url(OIP.webp);
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: sans-serif;
+}
+.Title{
+    text-align: center;
+    padding:0,0,500px,0;
+
+}
+.Title h1{
+    padding: 0 0 20px 0;
+    margin :0;
+    color: black;
+    text-transform: uppercase;
+    font-size: 36px;
+}
+.container {
+    width: 50%;
+    height: 500px;
+    background: #fff;
+    margin-bottom: 120px ;
+    margin-left: 350px;
+    padding: 0 0 50px 0;
+    border: 2px solid #fff;
+    box-shadow: 0 15px 40px rgba(0,0,0,.5);
+    align-items: center;
+    float: none;
+    text-align: center;
+}
+.container .container-left{
+    float: left;
+    padding: 0;
+    width: 50%;
+    height: 550px;
+    background-image:url(OIP2.jpg) ;
+    background-size: cover;
+    box-sizing: border-box;
+}
+.container .container-right{
+    padding: 20px;
+    float: right;
+    width: 50%;
+    height: 400px;
+    box-sizing: border-box;
+}
+.header {
+    background-color: black;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px 5px 0 0;
+    color: #fff;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form label {
+    display: block;
+    color: black;
+    margin-bottom: 5px;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"]{
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+.gender-switch {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.gender-switch label{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.gender-switch input[type="radio"]{
+    display: none;
+}
+.gender-switch .switch {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.gender-switch input[type="radio"]:checked + .switch {
+    background-color: #4CAF50;
+}
+.gender-switch .switch::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+.gender-switch input[type="radio"]:checked + .switch::after{
+    transform: translate(26px);
+}
+.terms {
+    margin: 10px 0;
+}
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.cancel {
+    background-color: #e74c3c;
+    color: #fff;
+    }
+

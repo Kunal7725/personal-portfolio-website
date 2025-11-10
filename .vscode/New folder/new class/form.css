@@ -1,0 +1,71 @@
+body {
+            font-family: Arial, sans-serif;
+            background-color: pink;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            width: 100%;
+            background-image: url(alya.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+.container {
+            float: right;
+            background-color: rgb(231, 186, 194);
+            padding: 20px;
+            border-radius: 5px;
+            width: 50%;
+
+        }
+.container-left{
+    float: right;
+    padding: 0px 20px 0px 0px;
+    
+    
+}
+
+.header {
+            background-color: black;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+            color: #fff;
+        }
+.form-group {
+            margin-bottom: 15px;
+        }
+label {
+            display: block;
+            color: black;
+            margin-bottom: 5px;
+        }
+.gender {
+            margin: 10px 0;
+        }
+.terms {
+    margin: 10px 0;
+}
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.submit {
+    background-color: #2ecc71;
+    color: #fff;
+    }
+.cancel {
+    background-color: #e74c3c;
+    color: #fff;
+    }
+
